@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Detail — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper" id="pageWrapper" style="display:none;">
+
+    <a href="/my-requests" class="back-link">&#8592; Back to My Requests</a>
+
+    <div class="detail-header">
+      <h1 id="detailTitle">Loading…</h1>
+      <span id="detailBadge"></span>
+    </div>
+    <div style="margin-bottom:1.5rem;" id="detailSubtitle"></div>
+
+    <div id="statusBanner" style="display:none;"></div>
+
+    <div class="card">
+      <div class="card-title">&#9312; Request Details</div>
+      <div class="meta-grid" id="metaGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#9313; Change Description</div>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.6rem;">What the requester asked to change:</p>
+      <div class="diff-block" id="changeDescription"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#9314; Proposed Document Preview</div>
+      <div id="proposedPreviewContent"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#9315; Revision History</div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#9316; Reviewer Decisions</div>
+      <div class="reviewer-cards" id="reviewerCards"></div>
+    </div>
+
+    <div id="actionPanel" style="display:none;">
+      <div class="decision-panel">
+        <h3>&#9998; Your Decision</h3>
+        <p class="section-note" style="margin-bottom:0.9rem;">
+          Review the change above and submit your decision. Your comment is optional but recommended.
+        </p>
+        <div class="form-group">
+          <label for="reviewComment">Comment (optional)</label>
+          <textarea id="reviewComment" rows="3" placeholder="Add any notes, concerns, or feedback for the requester…"></textarea>
+        </div>
+        <div class="decision-buttons">
+          <button class="btn btn-approve" onclick="submitDecision('Approved')">&#10003; Approve</button>
+          <button class="btn btn-changes" onclick="submitDecision('Changes Needed')">&#8635; Request Changes</button>
+          <button class="btn btn-reject"  onclick="submitDecision('Rejected')">&#10007; Reject</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="applyPanel" style="display:none;">
+      <div class="card" style="border:2px solid var(--success);background:var(--success-bg);">
+        <div class="card-title" style="color:var(--success);border-color:var(--success);">
+          &#10003; Ready to Apply
+        </div>
+        <p style="font-size:0.9rem;color:#155724;margin-bottom:1rem;">
+          This request has been approved by the required reviewers. As an Admin or Document Owner, you can now apply the change. <strong>This action is permanent and cannot be undone.</strong>
+        </p>
+        <button class="btn-apply" id="applyBtn" onclick="applyChange()">
+          &#9654; Apply Approved Change
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="loadingState" class="page-wrapper">
+    <div class="card" style="text-align:center;padding:3rem;">
+      <div class="spinner" style="border-color:rgba(13,115,119,0.2);border-top-color:var(--brand);width:24px;height:24px;"></div>
+      <p style="margin-top:1rem;color:var(--muted);">Loading request…</p>
+    </div>
+  </div>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/request-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviewer Dashboard — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1>Reviewer Dashboard</h1>
+      <p>Requests assigned to you for review, organized by action needed.</p>
+    </div>
+
+    <div class="user-banner" id="userBanner">
+      <span>Reviewing as <strong id="bannerName">—</strong></span>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card pending">
+        <div class="stat-label">Awaiting My Review</div>
+        <div class="stat-value" id="statAwaiting">—</div>
+      </div>
+      <div class="stat-card approved">
+        <div class="stat-label">Approved by Me</div>
+        <div class="stat-value" id="statApproved">—</div>
+      </div>
+      <div class="stat-card changes">
+        <div class="stat-label">Changes Requested</div>
+        <div class="stat-value" id="statChanges">—</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+      <div class="section-heading awaiting">
+        &#9679; Awaiting Your Decision
+        <span class="section-count" id="awaitingCount">0</span>
+      </div>
+      <div id="awaitingList"></div>
+    </div>
+
+    <div>
+      <div class="section-heading reviewed">
+        &#10003; Already Reviewed
+        <span class="section-count" id="reviewedCount">0</span>
+      </div>
+      <div id="reviewedList"></div>
+    </div>
+  </main>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/reviewer-dashboard.js"></script>
+</body>
+</html>

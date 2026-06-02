@@ -1,0 +1,28 @@
+{
+  "HR & Policy": [
+    "Employee_Handbook_v2.1.md",
+    "Code_of_Conduct_v1.0.md",
+    "Remote_Work_Policy_v1.3.md"
+  ],
+  "Engineering": [
+    "System_Architecture_v1.0.md",
+    "API_Documentation_v2.0.md",
+    "Security_Guidelines_v1.1.md"
+  ],
+  "Finance": [
+    "Budget_Policy_v1.0.md",
+    "Expense_Guidelines_v2.0.md"
+  ],
+  "Legal": [
+    "NDA_Template_v1.0.md",
+    "Privacy_Policy_v2.1.md"
+  ],
+  "Operations": [
+    "Onboarding_Runbook_v1.0.md",
+    "Incident_Response_v1.2.md"
+  ],
+  "Product": [
+    "Product_Roadmap_v1.0.md",
+    "Release_Process_v1.1.md"
+  ]
+}

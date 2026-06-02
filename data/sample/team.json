@@ -1,0 +1,7 @@
+[
+  { "name": "Alex Johnson",    "email": "alex@example.com",   "roles": ["Admin", "Document Owner"] },
+  { "name": "Sarah Chen",      "email": "schen@example.com",  "roles": ["Reviewer"] },
+  { "name": "Marcus Williams", "email": "mwill@example.com",  "roles": ["Reviewer"] },
+  { "name": "Priya Patel",     "email": "ppatel@example.com", "roles": ["Reviewer", "Document Owner"] },
+  { "name": "Jordan Lee",      "email": "jlee@example.com",   "roles": ["Employee"] }
+]

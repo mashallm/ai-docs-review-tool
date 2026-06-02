@@ -1,0 +1,85 @@
+[
+  {
+    "id": "REQ-DEMO-001",
+    "title": "[HR & Policy] Update Remote_Work_Policy_v1.3.md",
+    "requester": "Jordan Lee",
+    "folder": "HR & Policy",
+    "document": "Remote_Work_Policy_v1.3.md",
+    "description": "Add a section clarifying equipment reimbursement for home office setup.",
+    "suggestedUpdate": "# Remote Work Policy\n\nVersion: 1.3\nLast Updated: 2026-02-20\nOwner: People Operations\n\n## 1. Eligibility\n\nAll full-time employees who have completed their 90-day onboarding period are eligible for remote work arrangements.\n\n+ ## 2. Equipment & Reimbursement\n+ \n+ Employees working remotely are eligible for a one-time home office stipend of up to $500 for approved equipment purchases (monitor, keyboard, mouse, headset). Submit receipts via the Expense portal within 30 days of purchase.\n+ \n## 2. Communication Expectations\n\nRemote employees are expected to be available during core hours (10am–3pm local time) and respond to messages within 2 business hours.",
+    "summary": "Adds a new Equipment & Reimbursement section to the Remote Work Policy, clarifying the $500 home office stipend and the 30-day expense submission window.",
+    "risks": "- Stipend amount ($500) should be confirmed with Finance before publishing\n- Tax implications of equipment reimbursements may vary by region — Legal review recommended\n- Existing employees who already purchased equipment may inquire about retroactive eligibility",
+    "originalSection": "## 1. Eligibility\n\nAll full-time employees who have completed their 90-day onboarding period are eligible for remote work arrangements.\n\n## 2. Communication Expectations\n\nRemote employees are expected to be available during core hours (10am–3pm local time) and respond to messages within 2 business hours.",
+    "wasManuallyEdited": false,
+    "revisionCount": 0,
+    "reviewers": ["Sarah Chen", "Marcus Williams"],
+    "status": "Applied",
+    "reviewDecisions": {
+      "Sarah Chen": {
+        "decision": "Approved",
+        "comment": "Great addition — this fills a frequently asked question.",
+        "decidedAt": "2026-04-10T11:20:00.000Z"
+      },
+      "Marcus Williams": {
+        "decision": "Approved",
+        "comment": "LGTM.",
+        "decidedAt": "2026-04-10T14:05:00.000Z"
+      }
+    },
+    "submittedAt": "2026-04-09T09:00:00.000Z",
+    "appliedAt": "2026-04-11T10:00:00.000Z",
+    "appliedBy": "Alex Johnson",
+    "timeline": [
+      { "event": "Sarah Chen — Approved", "detail": "Great addition — this fills a frequently asked question.", "at": "2026-04-10T11:20:00.000Z" },
+      { "event": "Marcus Williams — Approved", "detail": "LGTM.", "at": "2026-04-10T14:05:00.000Z" },
+      { "event": "Applied by Alex Johnson", "detail": "Approved change marked as applied to the document.", "at": "2026-04-11T10:00:00.000Z" }
+    ]
+  },
+  {
+    "id": "REQ-DEMO-002",
+    "title": "[Engineering] Update Security_Guidelines_v1.1.md",
+    "requester": "Jordan Lee",
+    "folder": "Engineering",
+    "document": "Security_Guidelines_v1.1.md",
+    "description": "Update the password policy section to require 16-character minimum and mandatory MFA for all production systems.",
+    "suggestedUpdate": "## 3. Authentication & Access Control\n\n- Minimum password length: 16 characters (updated from 12)\n+ All production system accounts must use Multi-Factor Authentication (MFA). Acceptable MFA methods include authenticator apps (TOTP) or hardware security keys. SMS-based MFA is not permitted for production access.\n- Passwords must be rotated every 90 days for privileged accounts.",
+    "summary": "Increases the minimum password length to 16 characters and mandates MFA on all production systems, removing SMS as an acceptable second factor.",
+    "risks": "- Existing team members will need to update passwords and enroll in MFA — plan for a migration window\n- SMS MFA removal may impact users without smartphones; ensure hardware key provisioning is in place\n- Password manager guidance should be added to avoid lockouts",
+    "originalSection": "## 3. Authentication & Access Control\n\n- Minimum password length: 12 characters\n- Passwords must be rotated every 90 days for privileged accounts.",
+    "wasManuallyEdited": false,
+    "revisionCount": 1,
+    "reviewers": ["Sarah Chen", "Priya Patel"],
+    "status": "Pending Review",
+    "reviewDecisions": {
+      "Sarah Chen": {
+        "decision": "Approved",
+        "comment": "Necessary upgrade. Ensure we communicate the timeline to the team.",
+        "decidedAt": "2026-05-15T09:45:00.000Z"
+      }
+    },
+    "submittedAt": "2026-05-14T14:30:00.000Z",
+    "appliedAt": null,
+    "timeline": [
+      { "event": "Sarah Chen — Approved", "detail": "Necessary upgrade. Ensure we communicate the timeline to the team.", "at": "2026-05-15T09:45:00.000Z" }
+    ]
+  },
+  {
+    "id": "REQ-DEMO-003",
+    "title": "[Product] Update Product_Roadmap_v1.0.md",
+    "requester": "Jordan Lee",
+    "folder": "Product",
+    "document": "Product_Roadmap_v1.0.md",
+    "description": "Add Q3 initiatives to the roadmap including the mobile app launch and API v3 migration.",
+    "suggestedUpdate": "",
+    "summary": "",
+    "risks": "",
+    "originalSection": "",
+    "wasManuallyEdited": false,
+    "revisionCount": 0,
+    "reviewers": ["Sarah Chen", "Marcus Williams"],
+    "status": "Pending",
+    "reviewDecisions": {},
+    "submittedAt": "2026-05-28T10:00:00.000Z",
+    "appliedAt": null
+  }
+]

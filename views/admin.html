@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Settings — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1>Admin Settings</h1>
+      <p>Manage team members, folders, approval rules, and API configuration.</p>
+    </div>
+
+    <div id="accessDenied" style="display:none;" class="access-denied">
+      <div class="ad-icon">&#128274;</div>
+      <h3>Access Restricted</h3>
+      <p>This page is only accessible to Admins.<br>Sign in as <strong>Alex Johnson</strong> to access Admin settings.</p>
+      <a href="/" class="btn btn-primary" style="text-decoration:none;display:inline-flex;margin-top:1.2rem;">Back to Submit</a>
+    </div>
+
+    <div id="adminContent" style="display:none;">
+
+      <div class="admin-section card">
+        <div class="card-title">&#128100; Team Members</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">
+          All team members defined in <code>data/team.json</code>. Edit the file directly to add or remove users.
+        </p>
+        <table class="team-table" id="teamTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roles</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="teamBody"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-section card">
+        <div class="card-title">&#128193; Folders</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">
+          Document folders defined in <code>data/folders.json</code>. New folders become available in the Submit Request dropdown immediately.
+        </p>
+        <div class="folder-list" id="folderList"></div>
+        <div class="add-folder-row">
+          <input type="text" id="newFolderName" placeholder="New folder name…" maxlength="60"
+                 onkeydown="if(event.key==='Enter') addFolder()" />
+          <button class="btn btn-primary" onclick="addFolder()" style="padding:0.5rem 1.1rem;">Add Folder</button>
+        </div>
+      </div>
+
+      <div class="admin-section card">
+        <div class="card-title">&#9989; Approval Rules</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">
+          These rules are enforced server-side on every request.
+        </p>
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-icon">&#128100;</span>
+            <div class="rule-text">
+              <strong>Minimum 2 reviewers required</strong>
+              <span>Every change request must have at least two assigned reviewers before it can be submitted.</span>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">&#128683;</span>
+            <div class="rule-text">
+              <strong>Requester cannot self-approve</strong>
+              <span>The person who submitted the request cannot be assigned as a reviewer on that same request.</span>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">&#10071;</span>
+            <div class="rule-text">
+              <strong>Approval threshold: 2 approvals</strong>
+              <span>A request reaches Approved status only when at least 2 assigned reviewers have approved it.</span>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">&#128274;</span>
+            <div class="rule-text">
+              <strong>Manual apply required</strong>
+              <span>Even after approval, the document is never overwritten until an Admin or Document Owner explicitly clicks "Apply Approved Change".</span>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">&#9889;</span>
+            <div class="rule-text">
+              <strong>Immediate rejection</strong>
+              <span>If any single reviewer rejects a request, the status becomes Rejected immediately — regardless of other decisions.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section card">
+        <div class="card-title">&#10024; Claude API Key</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+          The API key is stored in the server's <code>.env</code> file and is never exposed to the browser.
+          Saving a new key takes effect immediately — no restart needed.
+        </p>
+        <div style="margin-bottom:0.9rem;">
+          <span id="keyStatus" class="key-status missing">&#8226; Checking…</span>
+        </div>
+        <div class="api-key-row">
+          <input type="password" id="apiKeyInput" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+          <button class="btn btn-secondary" type="button" id="toggleKeyBtn" onclick="toggleKeyVisibility()"
+                  style="padding:0.5rem 0.8rem;font-size:0.82rem;">Show</button>
+          <button class="btn btn-primary" onclick="saveApiKey()" id="saveKeyBtn">Save Key</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:0.6rem;">
+          Get your key at <strong>console.anthropic.com</strong> → API Keys.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

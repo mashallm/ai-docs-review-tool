@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+
+# Live data files — the app bootstraps from data/sample/ on first launch
+data/*.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Change Request — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1>Submit a Change Request</h1>
+      <p>Propose an update to an internal document. Your request will be routed to the selected reviewers for approval.</p>
+    </div>
+
+    <form id="submitForm" novalidate>
+
+      <div class="card">
+        <div class="card-title">&#9312; Request Details</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Submitting As</label>
+            <div class="requester-display" id="requesterDisplay">Loading…</div>
+          </div>
+
+          <div class="form-group">
+            <label for="requestTitle">Auto-Generated Title</label>
+            <input type="text" id="requestTitle" name="requestTitle" readonly placeholder="Generated from folder + document" />
+          </div>
+
+          <div class="form-group">
+            <label for="folder">Folder <span class="required">*</span></label>
+            <select id="folder" name="folder" required onchange="onFolderChange()">
+              <option value="">— Select folder —</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="document">Document <span class="required">*</span></label>
+            <select id="document" name="document" required disabled onchange="onDocumentChange()">
+              <option value="">— Select folder first —</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="description">Describe the Change <span class="required">*</span></label>
+            <textarea
+              id="description"
+              name="description"
+              required
+              rows="5"
+              placeholder="Explain what should be changed and why. Include any relevant context, version numbers, or related processes."
+            ></textarea>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">&#9313; Claude AI Preview <span style="font-size:0.75rem;font-weight:400;color:var(--muted);margin-left:0.5rem;">(optional but recommended)</span></div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.5rem;">
+          Let Claude draft a suggested update, a plain-English summary, and a risk list — to give reviewers better context before they vote.
+        </p>
+
+        <div class="preview-action-row">
+          <button type="button" class="preview-trigger-btn" id="previewBtn">
+            ✦ Generate Claude Preview
+          </button>
+          <button type="button" class="preview-secondary-btn" id="editBtn" style="display:none;" onclick="toggleEdit()">
+            &#9998; Edit Manually
+          </button>
+          <button type="button" class="preview-secondary-btn" id="reviseBtn" style="display:none;" onclick="toggleRevisePanel()">
+            &#8635; Ask Claude to Revise
+          </button>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+          <div class="preview-section" id="suggestedSection">
+            <div class="preview-section-header">
+              <div class="preview-label">Suggested Update</div>
+              <span class="edited-label" id="editedLabel" style="display:none;">&#9998; Edited by requester</span>
+            </div>
+            <div class="preview-content" id="previewSuggestedUpdate"></div>
+            <textarea class="preview-edit-area" id="editTextarea" style="display:none;"
+              placeholder="Edit Claude's suggestion directly…"></textarea>
+          </div>
+          <div class="preview-section">
+            <div class="preview-label">Summary</div>
+            <div class="preview-content" id="previewSummary"></div>
+          </div>
+          <div class="preview-section risks">
+            <div class="preview-label">&#9888; Risks to Review</div>
+            <div class="preview-content" id="previewRisks"></div>
+          </div>
+        </div>
+
+        <div class="revise-panel" id="revisePanel" style="display:none;">
+          <div class="revise-panel-label">
+            &#8635; Revision instruction
+            <span id="revisionBadge" style="display:none;" class="revision-badge"></span>
+          </div>
+          <div class="revise-input-row">
+            <input type="text" id="reviseInstruction"
+              placeholder='e.g. "make it shorter", "add a note about permissions", "use bullet points"'
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitRevision();}" />
+            <button type="button" class="preview-trigger-btn" id="reviseSubmitBtn" onclick="submitRevision()"
+              style="white-space:nowrap;">
+              ✦ Revise
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" id="hiddenSuggestedUpdate" name="suggestedUpdate" />
+        <input type="hidden" id="hiddenSummary" name="summary" />
+        <input type="hidden" id="hiddenRisks" name="risks" />
+        <input type="hidden" id="hiddenOriginalSection" name="originalSection" />
+        <input type="hidden" id="hiddenWasEdited" name="wasManuallyEdited" value="false" />
+        <input type="hidden" id="hiddenRevisionCount" name="revisionCount" value="0" />
+      </div>
+
+      <div class="card">
+        <div class="card-title">&#9314; Assign Reviewers <span style="font-size:0.75rem;font-weight:400;color:var(--muted);margin-left:0.5rem;">(minimum 2 required)</span></div>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1rem;">
+          Select team members to review this request. You cannot assign yourself, and each reviewer can only appear once.
+        </p>
+        <div id="reviewerContainer"></div>
+        <button type="button" class="add-reviewer-btn" id="addReviewer">+ Add another reviewer</button>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn btn-secondary" onclick="location.reload()">Clear Form</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Submit Request</button>
+      </div>
+
+    </form>
+  </main>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/submit.js"></script>
+</body>
+</html>

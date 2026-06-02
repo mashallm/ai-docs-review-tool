@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document Registry — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1>Document Registry</h1>
+      <p>Read-only reference for all internal documents tracked by this system.</p>
+    </div>
+
+    <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="stat-card">
+        <div class="stat-label">Total Documents</div>
+        <div class="stat-value" id="statTotal">—</div>
+      </div>
+      <div class="stat-card approved">
+        <div class="stat-label">Active</div>
+        <div class="stat-value" id="statActive">—</div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-label">Draft</div>
+        <div class="stat-value" id="statDraft">—</div>
+      </div>
+      <div class="stat-card" style="opacity:0.7;">
+        <div class="stat-label">Archived</div>
+        <div class="stat-value" id="statArchived">—</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <select id="filterFolder" onchange="applyFilters()">
+        <option value="">All Folders</option>
+      </select>
+      <select id="filterStatus" onchange="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Draft">Draft</option>
+        <option value="Archived">Archived</option>
+      </select>
+      <input type="text" id="filterSearch" placeholder="Search documents…" oninput="applyFilters()" />
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+
+    <div class="table-wrap" id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Document Name</th>
+            <th>Folder</th>
+            <th>Type</th>
+            <th>Version</th>
+            <th>Owner</th>
+            <th>Status</th>
+            <th>Last Updated</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="docTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="emptyDocs" style="display:none;" class="empty-state">
+      <div class="empty-icon">&#128196;</div>
+      <h3>No documents match your filters</h3>
+      <p>Try adjusting the folder or status filter.</p>
+    </div>
+  </main>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/documents.js"></script>
+</body>
+</html>

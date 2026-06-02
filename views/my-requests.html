@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Requests — AI Docs Review</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <div id="main-nav"></div>
+
+  <main class="page-wrapper">
+    <div class="page-header">
+      <h1>My Requests</h1>
+      <p>Track the status of change requests you have submitted.</p>
+    </div>
+
+    <div class="user-banner" id="userBanner">
+      <span>Viewing requests for <strong id="bannerName">—</strong></span>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="statTotal">—</div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value" id="statPending">—</div>
+      </div>
+      <div class="stat-card approved">
+        <div class="stat-label">Approved</div>
+        <div class="stat-value" id="statApproved">—</div>
+      </div>
+      <div class="stat-card changes">
+        <div class="stat-label">Changes Needed</div>
+        <div class="stat-value" id="statChanges">—</div>
+      </div>
+    </div>
+
+    <div id="content"></div>
+  </main>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/my-requests.js"></script>
+</body>
+</html>
